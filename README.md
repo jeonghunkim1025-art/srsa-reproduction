@@ -16,6 +16,7 @@ It was carried out as an undergraduate capstone project (Department of Computer 
 | Official success check | In every task, the success region of `check_plug_inserted_in_socket` is a hemisphere of radius 15 mm centred on the goal position and capped at the disassembly distance d_dis. The document includes a proof and a numerical verification. | [docs/02](docs/02_official_success_check.md) |
 | Strict insertion criterion | The strict criterion adds two per-task conditions to the official check: a lateral bound (clearance + 1 mm) and a depth bound (plug bottom below socket top). Across 257 evaluations, 54% of official successes do not meet the strict criterion. | [docs/03](docs/03_strict_criterion.md) |
 | Reward design for fine-tuning | With the official sparse reward, fine-tuning reaches true insertion in only 3 of 12 source–target pairs. With the dense reward (unmodified paper code) or a strict sparse reward, 10 of 12 pairs reach true insertion faster than training from scratch. | [docs/04](docs/04_reward_finetuning.md) |
+| Videos of false successes | Two episodes counted as successes by the official check without insertion: a plug standing beside the socket (Isaac Sim render) and a plug resting next to the hole of a shallow socket (pose replay). | [docs/05](docs/05_false_success_videos.md) |
 
 Every document distinguishes measured results (**[measured]**) from inferences that have not been verified (**[inferred]**).
 
@@ -23,6 +24,7 @@ Every document distinguishes measured results (**[measured]**) from inferences t
 
 ```
 docs/   Analysis documents (see table above)
+videos/ Videos for docs/05
 tools/
   strict_play.py        Modified Isaac Lab play.py. Records Δz, lateral distance, keypoint error and
                         success at every step to an .npz file. The success check itself is unchanged.
