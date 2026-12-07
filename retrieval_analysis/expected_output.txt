@@ -1,0 +1,16 @@
+[truth, 100x100] mean 0.528; within-target generality share 0.240 (compatibility 0.760)
+  top-5 generality: 00141 +0.160, 00062 +0.152, 00638 +0.147, 00783 +0.138, 00426 +0.133
+  01029->01053: 0.528 +0.075 -0.158 +0.522 = 0.967
+  00141->01053: 0.528 +0.160 -0.158 +0.039 = 0.568
+
+[F, public table 5-fold, 100 targets x 3 seeds]
+  R (generality share of F scores) 0.732 +- 0.005
+  P (corr of F compatibility with true compatibility) 0.152 +- 0.010
+  top-1 selection loss  generalist 0.191
+  top-1 selection loss  F          0.203
+  top-1 selection loss  random     0.339
+  top-5 re-evaluation   generalist 0.088
+  top-5 re-evaluation   F          0.083
+  generalist pick = best in 22/100 targets
+  F picks among the 5 most general policies of the full table (00062, 00141, 00426, 00638, 00783): 186/300
+  F picks among the 5 most general policies of its own training cells: 195/300
