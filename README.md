@@ -62,6 +62,7 @@ data/
   transfer_30x30.tsv    Self-built 30x30 transfer table (official and strict success, 1024 episodes per pair)
 env/      conda and pip package lists, environment creation scripts
 figs/     Figures used in the documents
+figures/  One page per key figure with a detailed description of how it was produced
 ```
 
 ## Usage
