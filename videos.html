@@ -1,14 +1,24 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SRSA reproduction: official successes without insertion</title>
-<style>body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#1f2933;line-height:1.5}video{width:100%;background:#000;border-radius:6px}h2{margin-top:2.2rem}.meta{color:#52606d;font-size:.95rem}</style></head>
+<style>body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1f2933;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+figure{margin:0}video{width:100%;background:#000;border-radius:6px}figcaption{font-size:.9rem;color:#52606d;margin-top:.3rem}h2{margin-top:2.4rem}.meta{color:#52606d}</style></head>
 <body>
 <h1>Official successes that are not insertions</h1>
-<p>Two episodes that the official success check of AutoMate/SRSA (<code>check_plug_inserted_in_socket</code>, Isaac Lab v2.3.0) counts as successes although the plug is not inserted. Details: <a href="https://github.com/jeonghunkim1025-art/srsa-reproduction/blob/main/docs/05_false_success_videos.md">docs/05</a> · <a href="https://github.com/jeonghunkim1025-art/srsa-reproduction">repository</a>.</p>
+<p>Two episodes that the official success check of AutoMate/SRSA (<code>check_plug_inserted_in_socket</code>, Isaac Lab v2.3.0) counts as successes although the plug is not inserted. Each scene is shown as an Isaac Sim render and as a replay of the recorded poses with the official region (green, radius 15 mm) and the strict region (red). Details: <a href="https://github.com/jeonghunkim1025-art/srsa-reproduction/blob/main/docs/05_false_success_videos.md">docs/05</a> · <a href="https://github.com/jeonghunkim1025-art/srsa-reproduction">repository</a>.</p>
+
 <h2>Scene A — plug standing beside the socket</h2>
-<p class="meta">Policy fine-tuned from 00141 with the official sparse reward → task 01132. Official / strict success over 1024 episodes: 0.981 / 0.000. Isaac Sim 5.1 RTX render, 5 s, real time.</p>
-<video controls loop muted playsinline src="videos/A_isaacsim_00141ft_to_01132.mp4"></video>
+<p class="meta">Policy fine-tuned from 00141 with the official sparse reward → task 01132. Official / strict success over 1024 episodes: 0.981 / 0.000. At the end the plug stands 13.9 mm from the goal horizontally, so the 15 mm check passes.</p>
+<div class="grid">
+<figure><video controls loop muted playsinline src="videos/A_isaacsim_00141ft_to_01132.mp4"></video><figcaption>Isaac Sim 5.1 RTX render, 5 s, real time</figcaption></figure>
+<figure><video controls loop muted playsinline src="videos/A_pose_replay_00141ft_to_01132.mp4"></video><figcaption>Replay of recorded poses with the official (green) and strict (red) regions, 0.5× speed</figcaption></figure>
+</div>
+
 <h2>Scene B — plug resting next to the hole of a shallow socket</h2>
-<p class="meta">01053 specialist → task 01125 (d_dis 9 mm). Official / strict success over 1024 episodes: 0.988 / 0.013. Replay of recorded poses with the official region (green) and the strict region (red), 0.5× speed.</p>
-<video controls loop muted playsinline src="videos/B_pose_replay_01053_to_01125.mp4"></video>
+<p class="meta">01053 specialist → task 01125 (d_dis 9 mm). Official / strict success over 1024 episodes: 0.988 / 0.013. The plug rests on the socket 7.0 mm from the hole axis (hole radius 3.5 mm); the check passes at that moment and success is kept for the rest of the episode.</p>
+<div class="grid">
+<figure><video controls loop muted playsinline src="videos/B_isaacsim_01053_to_01125.mp4"></video><figcaption>Isaac Sim 5.1 RTX render, 5 s, real time</figcaption></figure>
+<figure><video controls loop muted playsinline src="videos/B_pose_replay_01053_to_01125.mp4"></video><figcaption>Replay of recorded poses with the official (green) and strict (red) regions, 0.5× speed</figcaption></figure>
+</div>
 </body></html>
