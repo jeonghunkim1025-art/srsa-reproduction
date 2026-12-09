@@ -9,13 +9,17 @@ Two episodes that the official check (`check_plug_inserted_in_socket`, Isaac Lab
 
 ## Scene A — Isaac Sim render
 
-[Video: videos/A_isaacsim_00141ft_to_01132.mp4](../videos/A_isaacsim_00141ft_to_01132.mp4) (5 s, real time, Isaac Sim 5.1 RTX, driver 580.178.04)
+![Scene A, animated](../figs/A_isaacsim_00141ft_to_01132.gif)
+
+[Play the video in the browser](https://jeonghunkim1025-art.github.io/srsa-reproduction/videos.html) · [mp4 file](../videos/A_isaacsim_00141ft_to_01132.mp4) (5 s, real time, Isaac Sim 5.1 RTX, driver 580.178.04)
 
 ![Scene A, last frame](../figs/false_success_A_isaacsim.png)
 
 ## Scene B — replay of recorded poses
 
-[Video: videos/B_pose_replay_01053_to_01125.mp4](../videos/B_pose_replay_01053_to_01125.mp4) (0.5× speed)
+![Scene B, animated](../figs/B_pose_replay_01053_to_01125.gif)
+
+[Play the video in the browser](https://jeonghunkim1025-art.github.io/srsa-reproduction/videos.html) · [mp4 file](../videos/B_pose_replay_01053_to_01125.mp4) (0.5× speed)
 
 This is not a renderer image. Plug and socket poses recorded from Isaac Lab physics are drawn with the task meshes, together with the official region (green, radius 15 mm, height up to d_dis) and the strict region (red).
 
