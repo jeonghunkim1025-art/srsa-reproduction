@@ -21,7 +21,6 @@ SRSA는 새 로봇 조립 과제에 대해 정책 라이브러리에서 출발 �
   - 최선 정책을 가르는 차이의 76%는 궁합이었다.
   - F가 매긴 점수 차이의 73%는 범용성이었다.
   - F의 선택 손실(0.203)은 "평균 전이가 가장 높은 정책을 항상 고르는 규칙"(0.191)과 구별되지 않았다.
-  - 범용성은 형상 특징으로 예측되지 않았다.
   - 즉 F는 논문의 설명처럼 비슷한 과제를 찾기보다, 이미 측정된 정책 중 범용 정책을 알아보는 역할을 한다.
 - **개선 방향.** 범용성은 표에서 직접 측정하고, 예측기는 형상 간 궁합만 학습하도록 분리하는 구조를 제안한다.
 
@@ -34,7 +33,7 @@ SRSA는 새 로봇 조립 과제에 대해 정책 라이브러리에서 출발 �
 | Strict insertion criterion | The strict criterion adds two per-task conditions to the official check: a lateral bound (clearance + 1 mm) and a depth bound (plug bottom below socket top). Across 257 re-evaluations, 54% of official successes do not meet the strict criterion. In a self-built 30×30 transfer table (870 pairs), 48% do not. | [docs/03](docs/03_strict_criterion.md) |
 | Reward design for fine-tuning | With the official sparse reward, fine-tuning reaches true insertion in only 3 of 12 source–target pairs. With the dense reward (unmodified paper code) or a strict sparse reward, 10 of 12 pairs reach true insertion faster than training from scratch. | [docs/04](docs/04_reward_finetuning.md) |
 | Videos of false successes | Two episodes counted as successes by the official check without insertion: a plug standing beside the socket (Isaac Sim render) and a plug resting next to the hole of a shallow socket (pose replay). | [docs/05](docs/05_false_success_videos.md) |
-| Skill retrieval and the predictor F | In the public table, 76% of the within-target differences between candidates is pair compatibility, but 73% of F's score differences is source generality. F's compatibility estimates correlate 0.15 with the truth (bound ≈ 0.80). Its selection loss (0.203) cannot be distinguished from a rule that always picks the most general policy (0.191). Generality is not predicted from task features. | [docs/06](docs/06_skill_retrieval.md) |
+| Skill retrieval and the predictor F | In the public table, 76% of the within-target differences between candidates is pair compatibility, but 73% of F's score differences is source generality. F's compatibility estimates correlate 0.15 with the truth (bound ≈ 0.80). Its selection loss (0.203) cannot be distinguished from a rule that always picks the most general policy (0.191). | [docs/06](docs/06_skill_retrieval.md) |
 
 Every document distinguishes measured results (**[measured]**) from inferences that have not been verified (**[inferred]**).
 
