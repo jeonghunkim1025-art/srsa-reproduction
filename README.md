@@ -7,22 +7,22 @@ Undergraduate capstone project, Department of Computer Science and Engineering, 
 
 | | |
 |---|---|
-| Final presentation | [report/slides.pdf](report/slides.pdf) ([.pptx](report/slides.pptx)) |
-| Final report (draft, KCC two-column format, Korean) | [report/report_draft.pdf](report/report_draft.pdf) ([.docx](report/report_draft.docx)) |
+| Final presentation (in Korean) | [report/slides.pdf](report/slides.pdf) ([.pptx](report/slides.pptx)) |
+| Final report (draft, KCC two-column format; in Korean) | [report/report_draft.pdf](report/report_draft.pdf) ([.docx](report/report_draft.docx)) |
 | Analysis documents | [docs/](docs/) (summary table below) |
 
-## 요약 (Korean summary)
+## Overview
 
-SRSA는 새 로봇 조립 과제에 대해 정책 라이브러리에서 출발 정책을 고르고 미세조정하는 방법이다. 핵심은 과제의 형상·동역학·행동 특징으로 정책 간 zero-shot 전이 성공률을 예측하는 예측기 F이다. 본 저장소는 공개 코드와 자료만으로 SRSA를 재현하면서 확인한 내용을 정리한다.
+SRSA selects a source policy from a policy library for a new robotic assembly task and fine-tunes it. Its core component is a predictor F that estimates the zero-shot transfer success between tasks from their geometry, dynamics and action features. This repository records what we found while reproducing SRSA with only the publicly released code and data.
 
-- **성공 판정의 허점.** 공식 판정은 목표 위치 기준 반경 15 mm 반구 안에 한 번만 들어오면 성공으로 처리한다. 그래서 socket 옆이나 위에 있는 plug도 성공이 된다. 직접 구축한 30×30 전이표에서 공식 성공의 48%가 실제 미삽입이었다.
-- **적응 결과에 미친 영향.** 이 판정을 그대로 쓰는 sparse 보상으로 미세조정하면 12쌍 중 3쌍만 실제 삽입에 도달했다. 보상만 엄격 판정으로 바꾸면 10쌍이 도달했다. 판정을 바로잡으면 논문의 적응 이점은 재현된다.
-- **예측기 F의 실제 역할.** 전이 성공률을 범용성, 목표 쉬움, 궁합으로 이원 분해했다(공개 100×100 표).
-  - 최선 정책을 가르는 차이의 76%는 궁합이었다.
-  - F가 매긴 점수 차이의 73%는 범용성이었다.
-  - F의 선택 손실(0.203)은 "평균 전이가 가장 높은 정책을 항상 고르는 규칙"(0.191)과 구별되지 않았다.
-  - 즉 F는 논문의 설명처럼 비슷한 과제를 찾기보다, 이미 측정된 정책 중 범용 정책을 알아보는 역할을 한다.
-- **개선 방향.** 범용성은 표에서 직접 측정하고, 예측기는 형상 간 궁합만 학습하도록 분리하는 구조를 제안한다.
+- **A loophole in the success check.** The official check counts an episode as a success once the plug enters a hemisphere of radius 15 mm around the goal, so a plug beside or on top of the socket also counts. In a self-built 30×30 transfer table, 48% of official successes were not insertions.
+- **Effect on adaptation.** Fine-tuning with a sparse reward based on this check reached true insertion in only 3 of 12 pairs; with the reward changed to the strict check, 10 of 12 did. Once the check is fixed, the paper's adaptation benefit is reproduced.
+- **What the predictor F does.** We decomposed transfer success into source generality, target ease and pair compatibility (public 100×100 table).
+  - 76% of the differences that decide the best policy for a target is compatibility.
+  - 73% of the differences in F's scores is generality.
+  - F's selection loss (0.203) cannot be distinguished from a rule that always picks the policy with the highest mean transfer (0.191).
+  - F therefore acts less as a finder of similar tasks, as the paper describes it, and more as a recogniser of general policies among those already measured.
+- **Direction for improvement.** Measure generality directly from the table, and let the predictor learn only the compatibility between parts (proposal, not tested).
 
 ## Summary of findings
 
