@@ -1,7 +1,7 @@
 # 6. Skill Retrieval: What the Transfer-Success Predictor F Actually Learns
 
 Notation: **[measured]** = confirmed from run outputs or code; **[inferred]** = reasoning that has not been verified.
-Numbers in sections 6.4–6.8 can be regenerated from the public SRSA table and the recorded predictions in this repository with [`retrieval_analysis/pub_analysis.py`](../retrieval_analysis/pub_analysis.py) (section 6.10).
+Numbers in sections 6.4–6.7 can be regenerated from the public SRSA table and the recorded predictions in this repository with [`retrieval_analysis/pub_analysis.py`](../retrieval_analysis/pub_analysis.py) (section 6.9).
 
 ## 6.1 Question
 
@@ -98,11 +98,7 @@ For a target t, F's predictions over the candidates, F(s, t), were compared with
 
 F's predictions are driven mostly by which source is being scored, not by the target.
 
-## 6.8 Generality is not predicted from shape [measured]
-
-The public table was split 50/50 ten times. A regression from task features (geometry, dynamics, actions) to generality (row mean) was learned on one half and used to rank the unseen policies of the other half. The selection loss was **0.320**, the same as random selection (0.320). Generality has to be measured in the table; it cannot be read from the features. F's advantage therefore comes from remembering which of the already measured policies are general, not from the geometry of the new task [inferred from 6.6–6.8].
-
-## 6.9 Interpretation and proposal
+## 6.8 Interpretation and proposal
 
 - **Confirmed:** starting from a policy with high zero-shot success speeds up adaptation (0.9 strict success reached at 0.68 M instead of 0.98 M frames, 8 of 10 runs), and F is better than random or similarity-based selection.
 - **New:** F's selection is not distinguishable from the generalist rule, and the compatibility that decides the best policy is largely not learned.
@@ -110,7 +106,7 @@ The public table was split 50/50 ten times. A regression from task features (geo
 
 **Limitations.** The embedding encoders were trained on all 100 tasks, so "unseen" means unseen transfer labels only. F's architecture was kept as in the paper. The public table uses the official success check, which counts some non-insertions as successes ([docs/03](03_strict_criterion.md)); whether the paper's experiments used the same check is not stated in the paper.
 
-## 6.10 Reproducing these numbers
+## 6.9 Reproducing these numbers
 
 ```bash
 git clone https://github.com/NVlabs/SRSA.git && cd SRSA && git checkout 2bed3f7 && git lfs pull && tar -xf data.tar.gz && cd ..
